@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Imperial Doors · Space Engineers</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:980px;padding:32px 5%;background:#10141a;color:#ecf0f3;font:16px/1.5 system-ui}h1{font-size:clamp(28px,6vw,52px);letter-spacing:.04em;margin:8px 0}header{border-left:5px solid #ff3b47;padding-left:22px;margin-bottom:32px}small{color:#a7bacb;letter-spacing:.12em;text-transform:uppercase}h2{font-size:20px;margin-top:32px}article{display:flex;align-items:center;gap:20px;padding:10px;border-top:1px solid #343943}img{background:#242c36;width:min(26vw,128px);height:auto}p{margin:4px 0;color:#bdc9d4}b{font-size:17px}span{color:#ff9799;font:14px monospace}input,textarea,button{padding:10px;background:#1f2935;color:white;border:1px solid #526274;border-radius:4px;width:100%;margin:8px 0}button{background:#ad2436;cursor:pointer;width:auto;font-weight:bold}textarea{height:160px}summary{cursor:pointer}details{padding:14px 18px;background:#181f28}
+</style><header><small>Space Engineers / Large grid</small><h1>IMPERIAL DOORS</h1><p>14 blocks · 3 door families · Dimensions in grid cells</p></header>
+<details open><summary>Steam Workshop BBCode</summary>
+<label for="base">GitHub Pages URL</label><input id="base" placeholder="https://username.github.io/SE-Mods/" type="url">
+<textarea id="code" readonly aria-label="Steam BBCode"></textarea><button id="copy">Copy BBCode</button> <output id="msg"></output></details>
+<h2>Death Star</h2><article><img src="ImperialDoors/GS_DS_Gate_2x1.PNG" alt=""><div><b>Death Star Blast Door (Half)</b><p>Wide blast door with a half-depth frame.</p><span>4×1×1</span></div></article>
+<article><img src="ImperialDoors/GS_DS_Gate_2x1_Full.PNG" alt=""><div><b>Death Star Blast Door</b><p>Wide blast door with a full-depth frame.</p><span>4×1×1</span></div></article>
+<article><img src="ImperialDoors/GS_DS_Gate_2x1_Centered.PNG" alt=""><div><b>Death Star Blast Door (Centered, Half)</b><p>Centered passage with a half-depth frame.</p><span>3×1×1</span></div></article>
+<article><img src="ImperialDoors/GS_DS_Gate_2x1_CFull.PNG" alt=""><div><b>Death Star Blast Door (Centered)</b><p>Centered passage with a full-depth frame.</p><span>3×1×1</span></div></article>
+<article><img src="ImperialDoors/GS_DS_Gate_2x1_Small.PNG" alt=""><div><b>Death Star Blast Door (Small, Half)</b><p>Narrow passage with a half-depth frame.</p><span>3×1×1</span></div></article>
+<article><img src="ImperialDoors/GS_DS_Gate_2x1_SFull.PNG" alt=""><div><b>Death Star Blast Door (Small)</b><p>Narrow passage with a full-depth frame.</p><span>3×1×1</span></div></article>
+<h2>Star Destroyer</h2><article><img src="ImperialDoors/GS_EX_BridgeDoor.PNG" alt=""><div><b>Star Destroyer Door</b><p>Command deck entrance with recessed locking mechanisms.</p><span>2×1×1</span></div></article>
+<article><img src="ImperialDoors/GS_EX_BridgeDoor_Wall.PNG" alt=""><div><b>Star Destroyer Door (Header)</b><p>Command deck entrance with an overhead header.</p><span>2×1×1</span></div></article>
+<article><img src="ImperialDoors/GS_EX_BridgeDoor_Half.PNG" alt=""><div><b>Star Destroyer Door (Half)</b><p>Half-depth command deck entrance with recessed locks.</p><span>2×1×1</span></div></article>
+<article><img src="ImperialDoors/GS_EX_BridgeDoor_Wall_Half.PNG" alt=""><div><b>Star Destroyer Door (Header, Half)</b><p>Half-depth command deck entrance with an overhead header.</p><span>2×1×1</span></div></article>
+<h2>Scarif</h2><article><img src="ImperialDoors/GS_SC_Gate.PNG" alt=""><div><b>Scarif Base Blast Door (Half)</b><p>Wide bunker entrance with illuminated jambs and a half-depth frame.</p><span>3×1×1</span></div></article>
+<article><img src="ImperialDoors/GS_SC_Gate_Full.PNG" alt=""><div><b>Scarif Base Blast Door</b><p>Wide bunker entrance with illuminated jambs and a full-depth frame.</p><span>3×1×1</span></div></article>
+<article><img src="ImperialDoors/GS_SC_Gate_Small.PNG" alt=""><div><b>Scarif Base Blast Door (Small, Half)</b><p>Compact illuminated passage with a half-depth frame.</p><span>1×1×1</span></div></article>
+<article><img src="ImperialDoors/GS_SC_Gate_SFull.PNG" alt=""><div><b>Scarif Base Blast Door (Small)</b><p>Compact illuminated passage with a full-depth frame.</p><span>1×1×1</span></div></article>
+<script>
+const base=document.querySelector('#base'),code=document.querySelector('#code'),msg=document.querySelector('#msg');
+if(location.protocol==='https:')base.value=new URL('.',location.href).href;
+function render(){
+let root=base.value.trim().replace(/\/+$/,'');
+let valid=/^https:\/\/[a-z\d.-]+(\/[a-z\d._-]+)*$/i.test(root);
+if(!valid)root='https://USERNAME.github.io/SE-Mods';
+msg.textContent=valid?'':'Replace USERNAME before posting.';
+code.value='[h2]Imperial Doors · 14 large-grid blocks[/h2]\n[table]\n'+Array.from(document.querySelectorAll('article'),a=>'[tr][td][img]'+root+'/'+a.querySelector('img').getAttribute('src')+'[/img][/td][td][b]'+a.querySelector('b').textContent+'[/b]\n'+a.querySelector('p').textContent+'\n'+a.querySelector('span').textContent+'[/td][/tr]').join('\n')+'\n[/table]';
+}
+base.oninput=render;render();
+document.querySelector('#copy').onclick=async()=>{code.select();try{await navigator.clipboard.writeText(code.value);msg.textContent=code.value.includes('USERNAME')?'Copied template. Replace USERNAME.':'Copied.'}catch{msg.textContent='Press Ctrl+C to copy.'}};
+</script></html>
